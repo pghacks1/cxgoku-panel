@@ -55,7 +55,7 @@ function md5(str) {
     return crypto.createHash('md5').update(str).digest('hex');
 }
 
-function generateKey(prefix = 'PG') {
+function generateKey(prefix = 'GOKU') {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let key = prefix + '-';
     for (let g = 0; g < 4; g++) {
@@ -213,7 +213,7 @@ app.get('/admin/keys', requireAdmin, (req, res) => {
 
 // ── ADMIN: GENERATE KEY(S) ────────────────────────────────
 app.post('/admin/keys/generate', requireAdmin, (req, res) => {
-    const { count = 1, prefix = 'PG', expiry_date = null, max_devices = cfg.DEFAULT_MAX_DEVICES, note = '' } = req.body;
+    const { count = 1, prefix = 'GOKU', expiry_date = null, max_devices = cfg.DEFAULT_MAX_DEVICES, note = '' } = req.body;
     const n = Math.min(parseInt(count) || 1, 100);
     const generated = [];
 
